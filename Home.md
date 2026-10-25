@@ -18,7 +18,7 @@ New here? [[Getting Started]] covers the requirements, installation, core concep
 | `Assets/Myceliarium/Editor` | Core code (namespace `AtMycelia.Myceliarium`) |
 | `Assets/Myceliarium/Editor/OwnEntry` | Myceliarium's own built-in entry (root and About), a small reference implementation |
 | `Assets/Myceliarium/Resources/Editor` | UXML, USS, icons and the `.cs.txt` templates for new entries, tabs and subwindows |
-| `Assets/MyceliariumDemos/RpgStats` | Demo project built on Myceliarium |
+| `Assets/MyceliariumDemos/SimpleExample` | Demo project built on Myceliarium |
 | `Assets/Tests/Editor` | NUnit EditMode tests |
 
 ## Running the tests
