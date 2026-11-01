@@ -9,7 +9,7 @@ Here's how you use it in a nutshell:
 
 ## Getting started
 
-New here? [[Getting Started]] covers the requirements, installation, core concepts, how entries are found, and the entry lifecycle. Once you're set up, the [[Simple Tutorial]] walks you through building your own control panel.
+New here? [Getting Started](Getting-Started.md) covers the requirements, installation, core concepts, how entries are found, and the entry lifecycle. Once you're set up, the [Simple Tutorial](Simple-Tutorial.md) walks you through building your own control panel.
 
 ## Where to look in the repository
 
@@ -17,8 +17,11 @@ New here? [[Getting Started]] covers the requirements, installation, core concep
 | --- | --- |
 | `Assets/Myceliarium/Editor` | Core code (namespace `AtMycelia.Myceliarium`) |
 | `Assets/Myceliarium/Editor/OwnEntry` | Myceliarium's own built-in entry (root and About), a small reference implementation |
-| `Assets/Myceliarium/Resources/Editor` | UXML, USS, icons and the `.cs.txt` templates for new entries, tabs and subwindows |
-| `Assets/MyceliariumDemos/SimpleExample` | Demo project built on Myceliarium |
+| `Assets/Myceliarium/Resources/Editor` | UXML (including the `_BaseTab` and `_BaseSubwindow` ones to duplicate for your own), USS and icons |
+| `Assets/Myceliarium/Documentation` | These pages, so they can be read from your code editor |
+| `Assets/MyceliariumDemos/SimpleExample` | The smallest demo: a Notepad entry. The one the [Simple Tutorial](Simple-Tutorial.md) follows |
+| `Assets/MyceliariumDemos/ComplexExample` | A bigger demo: a character bio list and a skills window on one panel, with add/delete and undo |
+| `Assets/MyceliariumDemos/RpgStats` | Another demo built on Myceliarium (its own assemblies, with Actor and Trait data) |
 | `Assets/Tests/Editor` | NUnit EditMode tests |
 
 ## Running the tests
@@ -31,8 +34,8 @@ Unity.exe -batchmode -projectPath . -runTests -testPlatform EditMode -testResult
 
 ## Wiki pages
 
-- [[Getting Started]]
-- [[Simple Tutorial]]
+- [Getting Started](Getting-Started.md)
+- [Simple Tutorial](Simple-Tutorial.md)
 
 More pages will be added here as they are written.
 
