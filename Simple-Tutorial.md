@@ -1,5 +1,5 @@
 # Before We Start
-You may want to clone Myceliarium's repo so you can take a look at certain not-built-in-classes we refer to in this tutorial. They all live in `Assets/MyceliariumDemos/SimpleExample`: a control panel with a single Notepad entry, whose text can be edited, undone, saved and loaded.
+You may want to clone Myceliarium's repo so you can take a look at certain not-built-in-classes we refer to in this tutorial. They all live in `Assets/MyceliariumDemos/SimpleExample`: a control panel with a single Notepad entry. Its text can be edited, undone, saved and loaded.
 
 If you haven't yet, give [Getting Started](Getting-Started.md) a read first. This tutorial leans on the concepts it introduces.
 
@@ -51,7 +51,7 @@ Create a class that inherits from `ControlPanelTab`, making sure it overrides th
 - `string DisplayName`
 - `string PathToUxml`
 
-Optionally, you can also override `StyleLength OverrideSubtabHeight`. It's for when you want to make sure that the tab goes by a specific height.
+Optionally, you can also override `StyleLength OverrideSubtabHeight`. You can probably guess what it does.
 
 That's it. Easy peasy. If you want a reference, best take a look at the repo's `NotepadTab` class.
 
@@ -72,7 +72,7 @@ Optionally, you can override:
 
 Custom Subwindows are mainly there to hook up the VEs and give clients the access needed for changing and responding to them. See how the `NotepadSubwindow` class lets others set the note text and respond to its changes?
 
-Note that a subwindow **doesn't** hold the user's data. That's the logic's job (see below). The subwindow shows what it's told to show and reports what the user did.
+Note that a subwindow **doesn't** hold the user's data. That's the logic's job (see below). The subwindow **shows** the user's data and reports what the user did.
 
 ## Custom Logic Code
 This is where the state the user edits lives. Create a class that inherits from `ControlPanelEntryLogic` and override:
@@ -92,11 +92,7 @@ Logics raise their own events for anyone who needs to react to a change (like th
 ## Custom Loader Code
 Note: If your entry has no data to load from disk, you can skip this section and the default loader will be used.
 
-Create a class that inherits from `ControlPanelEntryLoader`. Override `LoadProcess` and make sure that the result is stored in the `_loadResult` field inherited from `ControlPanelEntryLoader`, then call `onComplete`.
-
-The entry hands that result to your logic's `AdoptState`.
-
-For reference, you may want to see the `NotepadLoader` class.
+Create a class that inherits from `ControlPanelEntryLoader`. Override `LoadProcess` and make sure that the result is stored in the `_loadResult` field inherited from `ControlPanelEntryLoader`, then call `onComplete`. The entry hands that result to your logic's `AdoptState`. For reference, you may want to see the `NotepadLoader` class.
 
 ## Custom Saver Code
 Note: If the subwindow you want to code has no state you want to save to disk, you can skip this section.
@@ -127,9 +123,9 @@ Now the part that ties everything together. Create a new class that inherits fro
 
 You just name the types. Myceliarium creates the instances and calls their `Init` for you, in the right order. There are no `Prepare...` methods you have to write. If you skip `LoaderType` or `LogicType`, defaults are used (a loader with nothing to load, and a logic with no state of its own).
 
-The `PrepareMainSidebarTab`, `PrepareSubwindow`, `PrepareLoader` and `PrepareLogic` methods still exist (they're virtual), but they're for special cases: say, a tab that needs constructor arguments, or a test double. Most entries never touch them. Likewise, subentries are declared by overriding `CreateSubentries()`, which returns the instances; the entry takes care of initializing, registering and disposing them.
+The `PrepareMainSidebarTab`, `PrepareSubwindow`, `PrepareLoader` and `PrepareLogic` methods still exist (they're virtual), but they're for special cases: say, a tab that needs constructor arguments, or a test double. Most entries never touch them. Likewise, subentries are declared by overriding `CreateSubentries()` (shocker!), which returns the instances; the base plumbing takes care of initializing, registering and disposing them.
 
-If your entry is NOT meant to have a subwindow (say it only exists to have other entries nested under it), leave `SubwindowType` alone. Entries have a subwindow if and only if they name one.
+If your entry is NOT meant to have a subwindow (say it only exists to have others nested under it), leave `SubwindowType` alone. 
 
 If your entry is NOT meant to be nested under another, make sure to override `IsTopLevel` so it returns true.
 
@@ -138,16 +134,16 @@ Optionally, override these:
   - Here, you'll probably want to listen for your logic's events (so you can push changes to the subwindow) and your subwindow's events
   - Call the base first
 - `void OnLoadingDone`
-  - This runs once the loader is done. The base implementation hands the result to your logic's `Load`, refreshes the subwindow and shows it. So if you override it, call the base first, then push the loaded state into the subwindow
+  - Here, the base implementation hands the result to your logic's `Load`, refreshes the subwindow and shows it. So if you override it, call the base first, then push the loaded state into the subwindow
 - `bool ShouldPreloadOnInit`
-  - By default, an entry loads when it's selected. Return true if yours needs to be loaded as soon as the panel is built. Code that works with the loaded state should check `IsLoaded` rather than `IsInitted`, since being initted doesn't mean being loaded
+  - By default, an entry loads when it's selected. Return true if yours needs to be loaded as soon as the panel is built. Code that works with the loaded state should check `IsLoaded` rather than `IsInitted`. Why? The latter returning true doesn't necessarily mean the former will, too.
 
-Reading your entry's state from the outside works through the logic (`Logic`), so expose what clients need in a property, as `NotepadEntry.WorkingText` does.
-
-For reference, you may want to see the `NotepadEntry` class.
+Reading your entry's state from the outside works through the logic (`Logic`), so expose what clients need in a property, as `NotepadEntry.WorkingText` does. For reference, you may want to see the `NotepadEntry` class.
 
 # Undo And Redo
-Every entry gets its own undo history, independent of Unity's global one. While a Control Panel is focused, Ctrl+Z undoes, and Ctrl+Shift+Z (or Ctrl+Y on Windows) redoes, for the entry being displayed.
+Every entry gets its own undo history, independent of Unity's global one. While a Control Panel is focused, these shortcuts do the following instead of Unity's built-in behavior:
+- Ctrl+Z undoes the last change done in the panel's currently-diaplayed subwindow
+- Ctrl+Shift+Z (or Ctrl+Y on Windows) redoes
 
 You get most of this by doing very little. When the user edits a field, the subwindow's edit trackers report it as a `FieldEdit` (which field, old value, new value). Your logic's `CreateEditCommand` turns that into a command:
 
@@ -170,7 +166,7 @@ private void ApplyText(FieldEdit edit, object value)
 }
 ```
 
-The command is **recorded**, not executed, since the UI already applied the edit. When undoing or redoing, `ApplyText` runs with the old or new value. When you show that value in the subwindow, use `SetValueWithoutNotify`. A notifying change would be recorded as a brand new edit.
+The command is **recorded**, not executed, since the UI already applied the edit. When undoing or redoing, `ApplyText` runs with the old or new value. When you show that value in the subwindow, use `SetValueWithoutNotify`. Why? A notifying change would be recorded as a brand new edit.
 
 Things worth knowing:
 - Typing controls (`TextField`, `IntegerField`, `LongField`, `FloatField`, `DoubleField`) count everything between focus-in and focus-out as one edit
@@ -182,4 +178,4 @@ Things worth knowing:
 # Finally...
 Now open your panel and give it a try! Type something, press Ctrl+Z, and hit Save. If you reload assemblies while the panel is open, it closes itself and reopens on its own. And if you try entering Play Mode with unsaved changes, you'll be asked what to do about them.
 
-When you're ready for something bigger, look at `Assets/MyceliariumDemos/ComplexExample`: a character bio list (with add, delete and undo) and a skills window, two entries on one panel.
+When you're ready for something bigger, look at `Assets/MyceliariumDemos/ComplexExample`: a character bio list (with add, delete and undo) and an RPG Maker-esque Skills window. That's two entries on one panel.
