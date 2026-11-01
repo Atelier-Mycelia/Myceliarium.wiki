@@ -21,7 +21,6 @@ New here? [Getting Started](Getting-Started.md) covers the requirements, install
 | `Assets/Myceliarium/Documentation` | These pages, so they can be read from your code editor |
 | `Assets/MyceliariumDemos/SimpleExample` | The smallest demo: a Notepad entry. The one the [Simple Tutorial](Simple-Tutorial.md) follows |
 | `Assets/MyceliariumDemos/ComplexExample` | A bigger demo: a character bio list and a skills window on one panel, with add/delete and undo |
-| `Assets/MyceliariumDemos/RpgStats` | Another demo built on Myceliarium (its own assemblies, with Actor and Trait data) |
 | `Assets/Tests/Editor` | NUnit EditMode tests |
 
 ## Running the tests
