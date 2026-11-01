@@ -47,7 +47,7 @@ Why the common lib? It has a fair bit of utility code you might want to use. Now
 | **Loader / Saver** | Classes you write to get an entry's data when it's selected (`ControlPanelEntryLoader`) and to write it back when a save is requested (`ControlPanelEntrySaver`). The base classes take care of the plumbing: you only write the part that touches your data. |
 | **Signals** | `ControlPanelSignals` is a static event bus (save requests, close requests, tab clicks) that decouples entries from panels. |
 
-What Myceliarium does for you: it tracks unsaved changes, keeps an undo/redo history per entry, runs the savers when the user saves (reporting failures) and makes sure the panel plays nice with assembly reloads and Play Mode. What's yours: the data itself, meaning where it comes from (the loader), how it's written back (the saver) and how edits change it (the logic).
+What Myceliarium does for you: keeps an undo/redo history per entry, runs the savers when the user saves (reporting failures) and makes sure the panel plays nice with assembly reloads and Play Mode. What's yours: the data itself, meaning where it comes from (the loader), how it's written back (the saver) and how edits change it (the logic).
 
 ## Entry-Discovery
 
