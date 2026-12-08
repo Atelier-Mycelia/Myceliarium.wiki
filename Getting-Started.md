@@ -1,4 +1,4 @@
-This page covers what you need to install Myceliarium and the concepts behind it. For an overview, see [Home](Home.md).
+This page covers what you need to install Myceliarium and the concepts behind it. For an overview, see [[the main page|Home]]).
 
 ## Requirements
 
@@ -32,7 +32,7 @@ After you've made your AD, make sure it references the following:
 - AtMycelia.Common.Editor
 - AtMycelia.Myceliarium.Editor
 
-Why the common lib? It has a fair bit of utility code you might want to use. Now... the sections below might make your head spin. Be not afraid. Just give them a read and then go over the [Simple Tutorial](Simple-Tutorial.md). It should help stuff stick.
+Why the common lib? It has a fair bit of utility code you might want to use. Now... the sections below might make your head spin. Be not afraid. Just give them a read and then go over the [[Simple Tutorial|Simple-Tutorial]]. It should help stuff stick.
 
 ## Core Concepts
 
@@ -72,7 +72,7 @@ When the user presses Save, every saver gets to save each entry it's compatible 
 
 ## Undo And Redo
 
-Each entry has its own undo history, independent of Unity's global one. Ctrl+Z and Ctrl+Shift+Z (and Ctrl+Y on Windows) work while a Control Panel is focused. Edits to the common field types (text, number, object, toggle, enum and dropdown fields) are picked up automatically; other kinds of changes need explicit commands. The [Simple Tutorial](Simple-Tutorial.md#undo-and-redo) goes into the details.
+Each entry has its own undo history, independent of Unity's global one. Ctrl+Z and Ctrl+Shift+Z (and Ctrl+Y on Windows) work while a Control Panel is focused. Edits to the common field types (text, number, object, toggle, enum and dropdown fields) are picked up automatically; other kinds of changes need explicit commands. The [Simple Tutorial|Simple-Tutorial#undo-and-redo] goes into the details.
 
 ## Reloads And Play Mode
 
