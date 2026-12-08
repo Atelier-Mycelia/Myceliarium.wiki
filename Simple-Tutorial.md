@@ -1,7 +1,7 @@
 # Before We Start
 You may want to clone Myceliarium's repo so you can take a look at certain not-built-in-classes we refer to in this tutorial. They all live in `Assets/MyceliariumDemos/SimpleExample`: a control panel with a single Notepad entry. Its text can be edited, undone, saved and loaded.
 
-If you haven't yet, give [Getting Started](Getting-Started.md) a read first. This tutorial leans on the concepts it introduces.
+If you haven't yet, give [[Getting Started|Getting-Started]] a read first. This tutorial leans on the concepts it introduces.
 
 # The Big Picture
 A Control Panel is built from a handful of small classes, each with one job:
@@ -68,7 +68,7 @@ Optionally, you can override:
   - This is for setting up responses to things that happen with your VEs, like getting clicked or focused
   - Call the base first, then add or remove your listeners
 - `IEnumerable<IFieldEditTracker> CreateEditTrackers` and `object GetEditContext(VisualElement field)`
-  - These are for the undo system. More on them in [Undo And Redo](#undo-and-redo) below. For plain fields like the Notepad's, you won't need either
+  - These are for the undo system. More on them in Undo And Redo section below. For plain fields like the Notepad's, you won't need either
 
 Custom Subwindows are mainly there to hook up the VEs and give clients the access needed for changing and responding to them. See how the `NotepadSubwindow` class lets others set the note text and respond to its changes?
 
@@ -79,7 +79,7 @@ This is where the state the user edits lives. Create a class that inherits from 
 - `void AdoptState(object loadResult)`
   - Receives whatever the loader produced. Copy what you need out of it (rather than holding on to it), so that edits don't touch the saved data until the user saves
 - `IUndoableCommand CreateEditCommand(FieldEdit edit)`
-  - Turns an edit the user made in the subwindow into a command, or returns null if it isn't yours. See [Undo And Redo](#undo-and-redo)
+  - Turns an edit the user made in the subwindow into a command, or returns null if it isn't yours. See the Undo And Redo section below.
 
 The base class gives you the rest for free:
 - `History`: the undo stack
