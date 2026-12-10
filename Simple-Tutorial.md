@@ -16,12 +16,12 @@ A Control Panel is built from a handful of small classes, each with one job:
 | `ControlPanelEntrySaver` | Writes the state back to where it lives |
 | `ControlPanelEntry` | Ties the above together: it owns one tab, one subwindow, one loader and one logic |
 
-You never construct the tab, subwindow, loader or logic yourself. Your entry just names their types and Myceliarium makes them (each needs a public parameterless constructor).
+You never construct the tab, subwindow, loader or logic _instances_ yourself. Your entry just names their types and Myceliarium makes them (each needs a public parameterless constructor).
 
 That's the idea behind how entries are written: you **declare** what your entry is made of (by overriding properties such as `SidebarTabType`) instead of **writing the code** that creates and initializes each piece. The result is far less boilerplate. A typical entry is a handful of one-line overrides plus whatever is specific to your data. If a module can't be created (say, a type without a public parameterless constructor), Myceliarium logs an error to tell you.
 
 # Setting Up The Visuals
-Your custom `ControlPanel`s, tabs and subwindows will need their own uxml files. Rather than building them from scratch, best do this:
+Your custom ControlPanels, tabs and subwindows will need their own uxml files. Rather than building them from scratch, best do this:
 1. In the Unity editor, go to Packages/Myceliarium: Control Panels Made Easy/Resources/Editor/Uxml 
 2. Duplicate the `ControlPanel`, `_BaseTab`, and `_BaseSubwindow` uxml files in there
 3. Move the dupes somewhere under a Resources folder in your project
@@ -31,7 +31,7 @@ Your custom `ControlPanel`s, tabs and subwindows will need their own uxml files.
 Whatever you name the elements you'll want to reach from code (the note's text field, say), keep those names in mind. You'll look them up later.
 
 ## Prepping the ControlPanel for Tabs and Subwindows
-Create two interfaces: one that extends `IControlPanelEntry` and another that extends `IControlPanelEntrySaver`. They act as marker interfaces: only entries and savers that implement them get attached to your panel, which is how several panels can live side by side.
+Create two interfaces: one that extends `IControlPanelEntry` and another that extends `IControlPanelEntrySaver`. They act as marker interfaces: only entries and savers that implement them get attached to your panel, which is what lets it live side by side with others.
 
 Now create a class that inherits from `ControlPanel`. Make sure it overrides the following:
 - `string DisplayName`
@@ -44,7 +44,7 @@ Now create a class that inherits from `ControlPanel`. Make sure it overrides the
 
 Now add a public static function that lets the user bring up your panel (a `[MenuItem]` that calls `GetWindow<YourPanel>()` will do). If you're unsure if you understand how to do all this, please take a look at the repo's `SimpleControlPanel` class. It can serve well as reference.
 
-Now if you try to open your panel, you'll notice that the left sidebar and subwindow area are empty. That's because we didn't properly set up code for those yet. And thus...
+Now if you try to open your panel, you'll notice that the left sidebar and subwindow area are empty. That's because we didn't properly set up the tab and subwindow code yet. And thus...
 
 ## Custom Tab Code
 Create a class that inherits from `ControlPanelTab`, making sure it overrides the following:
@@ -56,7 +56,7 @@ Optionally, you can also override `StyleLength OverrideSubtabHeight`. You can pr
 That's it. Easy peasy. If you want a reference, best take a look at the repo's `NotepadTab` class.
 
 ## Custom Subwindow Code
-Not-so-easy-peasy is this... Create a class that inherits from `ControlPanelSubwindow`. Make sure it overrides the following:
+Not-as-easy-peasy is this... Create a class that inherits from `ControlPanelSubwindow`. Make sure it overrides the following:
 - `string PathToUxml`
 - `void RegisterVisualElements`
   - Since naturally, you'll want to be able to access them
@@ -70,9 +70,9 @@ Optionally, you can override:
 - `IEnumerable<IFieldEditTracker> CreateEditTrackers` and `object GetEditContext(VisualElement field)`
   - These are for the undo system. More on them in Undo And Redo section below. For plain fields like the Notepad's, you won't need either
 
-Custom Subwindows are mainly there to hook up the VEs and give clients the access needed for changing and responding to them. See how the `NotepadSubwindow` class lets others set the note text and respond to its changes?
+Custom Subwindows are mainly there to hook up the VEs and let other parts of the codebase change and respond to them. See how the `NotepadSubwindow` class lets others set the note text and respond to its changes?
 
-Note that a subwindow **doesn't** hold the user's data. That's the logic's job (see below). The subwindow **shows** the user's data and reports what the user did.
+Note that a subwindow **doesn't** hold the inputted data. It's job is to show it and maybe stuff related to it. What **should** hold the inputted data is the logic class (see below). 
 
 ## Custom Logic Code
 This is where the state the user edits lives. Create a class that inherits from `ControlPanelEntryLogic` and override:
@@ -90,7 +90,7 @@ The base class gives you the rest for free:
 Logics raise their own events for anyone who needs to react to a change (like the entry, which routes it to the subwindow). Keep UI types out of them. See `NotepadLogic` for the minimal version.
 
 ## Custom Loader Code
-Note: If your entry has no data to load from disk, you can skip this section and the default loader will be used.
+Note: If your entry has no data to load from disk, you can skip this section.
 
 Create a class that inherits from `ControlPanelEntryLoader`. Override `LoadProcess` and make sure that the result is stored in the `_loadResult` field inherited from `ControlPanelEntryLoader`, then call `onComplete`. The entry hands that result to your logic's `AdoptState`. For reference, you may want to see the `NotepadLoader` class.
 
@@ -105,7 +105,7 @@ Create a class that inherits from `ControlPanelEntrySaver` and implements your c
 
 That's the whole job. The base class takes care of the rest:
 - It gives the UI controls a couple of frames to finish (a text field that's still focused, say) before your code runs
-- It only runs `SaveProcess` for entries that are loaded. One that was never loaded (its tab wasn't clicked yet) can't have been edited, so there's nothing in it to save
+- It only runs `SaveProcess` for entries that are loaded. One that was never loaded (usually due to its tab not being clicked yet) can't have been edited. That means there's nothing in it to save
 - It reports the outcome afterwards and tells the entry's logic that its state is now the saved one. **Don't** do any of that yourself
 - If `SaveProcess` throws, the save counts as failed: the exception is logged, the Control Panel warns that the entry's changes are still unsaved, and Play Mode won't start from the unsaved-changes dialog
 
@@ -121,7 +121,7 @@ Now the part that ties everything together. Create a new class that inherits fro
 - `Type LoaderType`
 - `Type LogicType`
 
-You just name the types. Myceliarium creates the instances and calls their `Init` for you, in the right order. There are no `Prepare...` methods you have to write. If you skip `LoaderType` or `LogicType`, defaults are used (a loader with nothing to load, and a logic with no state of its own).
+You just name the types. Myceliarium creates the instances and calls their `Init` for you, in the right order. If you skip `LoaderType`, `SaverType`, or `LogicType`, defaults that do nothing are used.
 
 The `PrepareMainSidebarTab`, `PrepareSubwindow`, `PrepareLoader` and `PrepareLogic` methods still exist (they're virtual), but they're for special cases: say, a tab that needs constructor arguments, or a test double. Most entries never touch them. Likewise, subentries are declared by overriding `CreateSubentries()` (shocker!), which returns the instances; the base plumbing takes care of initializing, registering and disposing them.
 
