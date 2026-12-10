@@ -23,23 +23,10 @@ Here's how you use it in a nutshell:
 | `Assets/MyceliariumDemos/ComplexExample` | A bigger demo: a character bio list and a skills window on one panel, with add/delete and undo |
 | `Assets/Tests/Editor` | NUnit EditMode tests |
 
-## Running the tests
+## Running the Tests on The Repo
 
 Open **Window > General > Test Runner > EditMode**, or run headless:
 
 ```
 Unity.exe -batchmode -projectPath . -runTests -testPlatform EditMode -testResults results.xml
 ```
-
-## Wiki Pages
-
-These are for those who are reading these docs through their code editors (as opposed to the wiki website).
-
-- [Getting Started](Getting-Started.md)
-- [Simple Tutorial](Simple-Tutorial.md)
-
-More pages will be added here as they are written.
-
-## Links
-
-- [Repository](https://github.com/Atelier-Mycelia/Myceliarium)
