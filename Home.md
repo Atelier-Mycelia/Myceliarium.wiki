@@ -9,7 +9,7 @@ Here's how you use it in a nutshell:
 
 ## New Here?
 
-[Getting Started](Getting-Started.md) covers the requirements, installation, core concepts, and more. Once you're set up, the [Simple Tutorial](Simple-Tutorial.md) walks you through building your own Control Panel.
+[[Getting Started|Getting-Started]] covers the requirements, installation, core concepts, and more. Once you're set up, the [[Simple Tutorial|Simple-Tutorial]] walks you through building your own Control Panel.
 
 ## Most Important Places in the Repo
 
@@ -19,7 +19,7 @@ Here's how you use it in a nutshell:
 | `Assets/Myceliarium/Editor/OwnEntry` | Myceliarium's own built-in entry (root and About), a small reference implementation |
 | `Assets/Myceliarium/Resources/Editor` | UXML (including the `_BaseTab` and `_BaseSubwindow` ones to duplicate for your own), USS and icons |
 | `Assets/Myceliarium/Documentation` | These pages, so they can be read from your code editor |
-| `Assets/MyceliariumDemos/SimpleExample` | The smallest demo: a Notepad entry. The one the [Simple Tutorial](Simple-Tutorial.md) follows |
+| `Assets/MyceliariumDemos/SimpleExample` | The smallest demo: a Notepad entry. The one the [Simple Tutorial](https://github.com/Atelier-Mycelia/Myceliarium/wiki/Simple-Tutorial) follows |
 | `Assets/MyceliariumDemos/ComplexExample` | A bigger demo: a character bio list and a skills window on one panel, with add/delete and undo |
 | `Assets/Tests/Editor` | NUnit EditMode tests |
 

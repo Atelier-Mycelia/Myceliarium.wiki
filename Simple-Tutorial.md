@@ -72,7 +72,7 @@ Optionally, you can override:
 
 Custom Subwindows are mainly there to hook up the VEs and let other parts of the codebase change and respond to them. See how the `NotepadSubwindow` class lets others set the note text and respond to its changes?
 
-Note that a subwindow **doesn't** hold the inputted data. It's job is to show it and maybe stuff related to it. What **should** hold the inputted data is the logic class (see below). 
+Note that a subwindow **doesn't** hold the inputted data. Its job is to show it and maybe stuff related to it. What **should** hold the inputted data is the logic class (see below). 
 
 ## Custom Logic Code
 This is where the state the user edits lives. Create a class that inherits from `ControlPanelEntryLogic` and override:
@@ -121,9 +121,9 @@ Now the part that ties everything together. Create a new class that inherits fro
 - `Type LoaderType`
 - `Type LogicType`
 
-You just name the types. Myceliarium creates the instances and calls their `Init` for you, in the right order. If you skip `LoaderType`, `SaverType`, or `LogicType`, defaults that do nothing are used.
+You just name the types. Myceliarium creates the instances and calls their `Init` for you, in the right order. If you skip `LoaderType` or `LogicType`, defaults that do nothing are used. Savers aren't named here: Myceliarium pairs them with entries through your saver interface and each saver's `IsCompatibleWith`.
 
-The `PrepareMainSidebarTab`, `PrepareSubwindow`, `PrepareLoader` and `PrepareLogic` methods still exist (they're virtual), but they're for special cases: say, a tab that needs constructor arguments, or a test double. Most entries never touch them. Likewise, subentries are declared by overriding `CreateSubentries()` (shocker!), which returns the instances; the base plumbing takes care of initializing, registering and disposing them.
+The `PrepareTab`, `PrepareSubwindow`, `PrepareLoader` and `PrepareLogic` methods still exist (they're virtual), but they're for special cases: say, a tab that needs constructor arguments, or a test double. Most entries never touch them. Likewise, subentries are declared by overriding `CreateSubentries()` (shocker!), which returns the instances; the base plumbing takes care of initializing, registering and disposing them.
 
 If your entry is NOT meant to have a subwindow (say it only exists to have others nested under it), leave `SubwindowType` alone. 
 
@@ -142,7 +142,7 @@ Reading your entry's state from the outside works through the logic (`Logic`), s
 
 # Undo And Redo
 Every entry gets its own undo history, independent of Unity's global one. While a Control Panel is focused, these shortcuts do the following instead of Unity's built-in behavior:
-- Ctrl+Z undoes the last change done in the panel's currently-diaplayed subwindow
+- Ctrl+Z undoes the last change done in the panel's currently-displayed subwindow
 - Ctrl+Shift+Z (or Ctrl+Y on Windows) redoes
 
 You get most of this by doing very little. When the user edits a field, the subwindow's edit trackers report it as a `FieldEdit` (which field, old value, new value). Your logic's `CreateEditCommand` turns that into a command:
